@@ -1,0 +1,21 @@
+﻿@page
+@model LogoutModel
+
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<h1 class="text-center">Log out</h1>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form method="post">
+        <button type="submit" class="btn btn-primary">
+            Click here to Logout
+        </button>
+    </form>
+}
+else
+{
+    <p>You have successfully logged out.</p>
+}
