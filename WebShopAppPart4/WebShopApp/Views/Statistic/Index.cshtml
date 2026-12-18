@@ -1,0 +1,56 @@
+﻿@model WebShopApp.Models.Statistic.StatisticVM
+
+@{
+    ViewData["Title"] = "Statistic";
+}
+
+<h1>Shop Statistics</h1>
+
+<hr />
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5>Clients</h5>
+                <h2>@Model.ClientsCount</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5>Products</h5>
+                <h2>@Model.ProductsCount</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5>Orders</h5>
+                <h2>@Model.OrdersCount</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-dark">
+            <div class="card-body">
+                <h5>Total Revenue</h5>
+                <h2>@Model.TotalRevenue.ToString("F2") лв.</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<a asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-primary">
+    Back to Home
+</a>
+

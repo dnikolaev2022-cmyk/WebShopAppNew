@@ -1,0 +1,66 @@
+﻿@model IEnumerable<WebShopApp.Infrastructure.Data.Domain.Order>
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h1>Orders</h1>
+
+<hr />
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Client</th>
+            <th>Email</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Discount</th>
+            <th>Total Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="9" class="text-center">
+                    No orders found.
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        @order.User.FirstName
+                        @order.User.LastName
+                    </td>
+                    <td>@order.User.Email</td>
+                    <td>@order.Product.ProductName</td>
+                    <td>@order.Quantity</td>
+                    <td>@order.Price.ToString("F2") лв.</td>
+                    <td>@order.Discount %</td>
+                    <td>
+                        <strong>
+                            @order.TotalPrice.ToString("F2") лв.
+                        </strong>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-primary">
+    Back to Home
+</a>

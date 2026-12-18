@@ -1,0 +1,53 @@
+﻿@model IEnumerable<WebShopApp.Infrastructure.Data.Domain.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<h1>Clients</h1>
+
+<hr />
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Username</th>
+            <th>Phone</th>
+            <th>Address</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center">
+                    No clients found.
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var client in Model)
+            {
+                <tr>
+                    <td>@client.FirstName</td>
+                    <td>@client.LastName</td>
+                    <td>@client.Email</td>
+                    <td>@client.UserName</td>
+                    <td>@client.PhoneNumber</td>
+                    <td>@client.Address</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-primary">
+    Back to Home
+</a>
